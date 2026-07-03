@@ -26,6 +26,12 @@ const client = new Client({
 client.once(Events.ClientReady, (c) => {
   console.log(`[bot] Logged in as ${c.user.tag}`);
   console.log(`[bot] Backend: ${api.url}  ·  Prefix: "${PREFIX}"`);
+  const guilds = [...c.guilds.cache.values()];
+  if (guilds.length === 0) {
+    console.log('[bot] ⚠ Not in any server yet. Open the OAuth2 invite URL and add me to a server.');
+  } else {
+    console.log(`[bot] In ${guilds.length} server(s): ${guilds.map((g) => g.name).join(', ')}`);
+  }
   if (ALERT_CHANNEL_ID) startAlertWatcher();
 });
 
