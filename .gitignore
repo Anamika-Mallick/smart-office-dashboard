@@ -8,3 +8,6 @@ dist/
 .vite
 .DS_Store
 npm-debug.log*
+
+# Office temp lock files
+~$*
