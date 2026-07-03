@@ -1,0 +1,18 @@
+{
+  "name": "office-power-bot",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Discord bot that answers questions about the office, reading from the shared backend.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "dotenv": "^16.4.5"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^0.32.1"
+  }
+}
