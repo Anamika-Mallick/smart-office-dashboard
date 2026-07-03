@@ -1,0 +1,12 @@
+{
+  "name": "office-power-monitor",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Lights, Fans, Discord — office device + power monitor with a shared backend, web dashboard, and Discord bot.",
+  "scripts": {
+    "install:all": "npm --prefix backend install && npm --prefix frontend install && npm --prefix bot install",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:bot": "npm --prefix bot start"
+  }
+}

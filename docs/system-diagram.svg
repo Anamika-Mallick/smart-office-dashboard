@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1060 600" font-family="Inter, Segoe UI, system-ui, sans-serif">
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L8,3 L0,6 Z" fill="#5c677a"/>
+    </marker>
+    <style>
+      .box { fill:#ffffff; stroke:#d3d8e0; stroke-width:1.5; }
+      .backend { fill:#eef4ff; stroke:#2563eb; stroke-width:1.5; }
+      .pill { fill:#f5f6f8; stroke:#d3d8e0; stroke-width:1; }
+      .title { fill:#1a2231; font-size:16px; font-weight:600; }
+      .sub { fill:#5c677a; font-size:12px; }
+      .pilltxt { fill:#1a2231; font-size:13px; font-weight:500; }
+      .flow { fill:#5c677a; font-size:11.5px; }
+      .flowbold { fill:#1a2231; font-size:11.5px; font-weight:600; }
+      .edge { stroke:#5c677a; stroke-width:1.6; fill:none; marker-end:url(#arrow); }
+      .h1 { fill:#1a2231; font-size:20px; font-weight:700; }
+      .h2 { fill:#98a2b3; font-size:12.5px; }
+      .chip { fill:#059669; }
+    </style>
+  </defs>
+
+  <text x="40" y="46" class="h1">Lights, Fans, Discord — System Architecture</text>
+  <text x="40" y="68" class="h2">Data flow: simulated devices → shared backend → web dashboard + Discord bot → users</text>
+
+  <!-- 1. Simulated Device Layer -->
+  <rect x="40" y="220" width="180" height="150" rx="12" class="box"/>
+  <text x="130" y="252" text-anchor="middle" class="title">Simulated</text>
+  <text x="130" y="273" text-anchor="middle" class="title">Device Layer</text>
+  <rect x="64" y="292" width="132" height="26" rx="6" class="pill"/>
+  <text x="130" y="309" text-anchor="middle" class="pilltxt">15 devices</text>
+  <text x="130" y="336" text-anchor="middle" class="sub">3 rooms · 2 fans (60W)</text>
+  <text x="130" y="352" text-anchor="middle" class="sub">+ 3 lights (15W) each</text>
+
+  <!-- 2. Backend API -->
+  <rect x="330" y="170" width="240" height="250" rx="12" class="backend"/>
+  <text x="450" y="202" text-anchor="middle" class="title">Backend API</text>
+  <text x="450" y="221" text-anchor="middle" class="sub">Node · Express · ws</text>
+
+  <rect x="354" y="238" width="192" height="46" rx="8" class="pill"/>
+  <text x="450" y="258" text-anchor="middle" class="pilltxt">Simulator</text>
+  <text x="450" y="274" text-anchor="middle" class="sub">single source of truth</text>
+
+  <rect x="354" y="296" width="192" height="40" rx="8" class="pill"/>
+  <text x="450" y="321" text-anchor="middle" class="pilltxt">REST /api/state · /rooms</text>
+
+  <rect x="354" y="348" width="192" height="40" rx="8" class="pill"/>
+  <text x="450" y="373" text-anchor="middle" class="pilltxt">WebSocket /ws</text>
+
+  <!-- 3a. Web Dashboard -->
+  <rect x="680" y="120" width="180" height="110" rx="12" class="box"/>
+  <text x="770" y="152" text-anchor="middle" class="title">Web Dashboard</text>
+  <text x="770" y="173" text-anchor="middle" class="sub">React + Vite</text>
+  <text x="770" y="193" text-anchor="middle" class="sub">status · power · alerts</text>
+  <text x="770" y="211" text-anchor="middle" class="sub">live floor plan</text>
+
+  <!-- 3b. Discord Bot -->
+  <rect x="680" y="360" width="180" height="110" rx="12" class="box"/>
+  <text x="770" y="392" text-anchor="middle" class="title">Discord Bot</text>
+  <text x="770" y="413" text-anchor="middle" class="sub">discord.js</text>
+  <text x="770" y="433" text-anchor="middle" class="sub">!status · !room · !usage</text>
+  <text x="770" y="451" text-anchor="middle" class="sub">proactive alerts</text>
+
+  <!-- 4. Users -->
+  <rect x="920" y="150" width="110" height="70" rx="12" class="box"/>
+  <text x="975" y="180" text-anchor="middle" class="title">Browser</text>
+  <text x="975" y="200" text-anchor="middle" class="sub">the boss</text>
+
+  <rect x="920" y="380" width="110" height="70" rx="12" class="box"/>
+  <text x="975" y="410" text-anchor="middle" class="title">Discord</text>
+  <text x="975" y="430" text-anchor="middle" class="sub">the team</text>
+
+  <!-- Edges -->
+  <path class="edge" d="M220,295 L330,295"/>
+  <text x="275" y="286" text-anchor="middle" class="flowbold">device</text>
+  <text x="275" y="312" text-anchor="middle" class="flow">state</text>
+
+  <path class="edge" d="M570,250 C620,250 640,175 680,175"/>
+  <text x="628" y="205" text-anchor="middle" class="flowbold">live push</text>
+  <text x="628" y="221" text-anchor="middle" class="flow">no refresh</text>
+
+  <path class="edge" d="M570,368 C620,368 640,415 680,415"/>
+  <text x="628" y="392" text-anchor="middle" class="flowbold">on-demand</text>
+  <text x="628" y="408" text-anchor="middle" class="flow">REST pull</text>
+
+  <path class="edge" d="M860,175 L920,180"/>
+  <path class="edge" d="M860,415 L920,415"/>
+
+  <!-- Legend: one source of truth -->
+  <circle cx="356" cy="452" r="5" class="chip"/>
+  <text x="368" y="457" class="sub">One backend, one source of truth — dashboard and bot always agree.</text>
+</svg>
