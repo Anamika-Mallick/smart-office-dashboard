@@ -1,0 +1,17 @@
+{
+  "name": "wattsup-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Discord bot for WattsUp. Reads the SAME backend REST API as the dashboard and subscribes to the same WebSocket hub for proactive alerts.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.16.3",
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

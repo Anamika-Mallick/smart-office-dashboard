@@ -1,0 +1,15 @@
+{
+  "name": "wattsup",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WattsUp — office power monitoring: real-time web dashboard + Discord bot over one shared backend (Techathon Nationals preliminary round)",
+  "scripts": {
+    "backend": "node backend/server.js",
+    "bot": "node bot/index.js",
+    "dev": "node scripts/dev.js",
+    "verify": "node scripts/verify.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

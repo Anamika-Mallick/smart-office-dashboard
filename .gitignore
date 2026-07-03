@@ -1,0 +1,12 @@
+# dependencies
+node_modules/
+
+# secrets — never commit real tokens/keys
+.env
+
+# logs & OS cruft
+*.log
+.DS_Store
+
+# local build/preview artifacts
+scripts/__preview__/

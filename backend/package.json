@@ -1,0 +1,13 @@
+{
+  "name": "wattsup-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "State store + simulator + REST API + WebSocket hub. Zero runtime dependencies (pure Node stdlib) so it runs with `node server.js` on any Node >= 18 — no install step.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
