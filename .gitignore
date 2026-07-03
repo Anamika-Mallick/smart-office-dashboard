@@ -11,3 +11,6 @@ npm-debug.log*
 
 # Office temp lock files
 ~$*
+
+# Claude Code local config
+.claude/
