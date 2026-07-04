@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WattsUp — Office Power Monitor</title>
+  <meta name="description" content="Live office device monitoring: 18 simulated fans & lights, real-time power, anomaly alerts. One backend also drives the Discord bot." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='19' font-size='19'%3E%E2%9A%A1%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="bolt">&#9889;</span>
+      <div>
+        <h1>WattsUp</h1>
+        <p class="tagline">office power monitor</p>
+      </div>
+    </div>
+    <div class="top-right">
+      <div class="clockbox">
+        <div id="sim-clock" class="clock">--:--:--</div>
+        <div id="sim-date" class="date"></div>
+      </div>
+      <div class="pills">
+        <span id="pill-sim" class="pill pill-sim" hidden></span>
+        <span id="pill-hours" class="pill">&hellip;</span>
+        <span id="pill-ws" class="pill pill-down"><span class="dot"></span>connecting&hellip;</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="grid">
+    <!-- signature element: live office top-view -->
+    <section class="panel panel-layout">
+      <div class="panel-head">
+        <h2>Office &middot; live top view</h2>
+        <span class="hint">click any fan or light to toggle it</span>
+      </div>
+      <div id="layout" class="layout-host" aria-live="polite"></div>
+      <div class="legend">
+        <span><i class="lg lg-fan-on"></i> fan on</span>
+        <span><i class="lg lg-fan-off"></i> fan off</span>
+        <span><i class="lg lg-light-on"></i> light on</span>
+        <span><i class="lg lg-light-off"></i> light off</span>
+        <span><i class="lg lg-alert"></i> room in alert</span>
+      </div>
+    </section>
+
+    <!-- left column: device status -->
+    <section class="panel panel-devices">
+      <div class="panel-head">
+        <h2>Live device status</h2>
+        <span class="hint">updates pushed over WebSocket</span>
+      </div>
+      <div id="rooms"></div>
+    </section>
+
+    <!-- right column -->
+    <div class="col-right">
+      <section class="panel panel-meter">
+        <div class="panel-head"><h2>Live power meter</h2></div>
+        <div class="meter-big"><span id="big-watts">0</span><span class="unit">W</span></div>
+        <div id="meter-sub" class="meter-sub"></div>
+        <div id="room-bars" class="bars"></div>
+        <div id="meter-energy" class="energy"></div>
+        <div id="chart" class="chart"></div>
+      </section>
+
+      <section class="panel panel-alerts">
+        <div class="panel-head">
+          <h2>Alerts</h2>
+          <span id="alert-count" class="count">0</span>
+        </div>
+        <div id="alerts-list"></div>
+      </section>
+
+      <section class="panel panel-demo">
+        <div class="panel-head"><h2>Demo scenarios</h2></div>
+        <div class="demo-btns">
+          <button data-scenario="night" class="demo">
+            <span class="demo-ic">&#127769;</span>
+            <span><b>Night scene</b><small>jump to 10 PM &mdash; Work Room 2 forgotten ON</small></span>
+          </button>
+          <button data-scenario="overuse" class="demo">
+            <span class="demo-ic">&#128293;</span>
+            <span><b>Overuse</b><small>Work Room 1 all-on for 2h+ &rarr; alert</small></span>
+          </button>
+          <button data-scenario="reset" class="demo">
+            <span class="demo-ic">&#8634;</span>
+            <span><b>Reset</b><small>back to the live clock, normal office</small></span>
+          </button>
+        </div>
+        <p class="demo-note">Scenarios override the simulator clock &amp; devices so every feature can be shown on demand. The Discord bot sees the exact same state.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    18 simulated devices &middot; 3 rooms &middot; one backend serves this dashboard <em>and</em> the Discord bot &middot; Techathon Nationals build
+  </footer>
+
+  <script src="/js/format.js"></script>
+  <script src="/js/officeLayout.js"></script>
+  <script src="/js/chart.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
