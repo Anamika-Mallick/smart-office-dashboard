@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 830" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <!--
+    WattsUp — system architecture (hand-authored SVG; intentionally not Mermaid).
+    Edit freely: it's plain SVG. PNG export: see diagrams/README.md.
+  -->
+  <style>
+    .bg      { fill:#0e1116; }
+    .title   { fill:#e8edf4; font-size:23px; font-weight:800; }
+    .subtitle{ fill:#8b95a5; font-size:12.5px; }
+    .box     { fill:#161b23; stroke:#39434f; stroke-width:1.6; rx:12; }
+    .boxhead { fill:#e8edf4; font-size:14px; font-weight:700; }
+    .boxsub  { fill:#8b95a5; font-size:11px; }
+    .mono    { font-family:ui-monospace, Consolas, monospace; }
+    .container { fill:#12161d; stroke:#39434f; stroke-width:2; }
+    .contlabel { fill:#8b95a5; font-size:12px; font-weight:700; letter-spacing:.18em; }
+    .state   { fill:rgba(245,184,61,.07); stroke:#f5b83d; stroke-width:2.4; }
+    .statehead { fill:#f5b83d; font-size:14.5px; font-weight:800; }
+    .hw      { fill:#12161d; stroke:#4a5666; stroke-width:1.6; stroke-dasharray:6 5; }
+    .llm     { fill:rgba(180,140,255,.05); stroke:#b48cff; stroke-width:1.5; stroke-dasharray:2 4; }
+    .llmtext { fill:#b48cff; }
+    .flow    { stroke:#8b95a5; stroke-width:1.8; fill:none; }
+    .rest    { stroke:#5aa7ff; stroke-width:2.2; fill:none; }
+    .wspush  { stroke:#f5b83d; stroke-width:2.2; fill:none; stroke-dasharray:7 5; }
+    .hwline  { stroke:#4a5666; stroke-width:1.8; fill:none; stroke-dasharray:6 5; }
+    .llmline { stroke:#b48cff; stroke-width:1.6; fill:none; stroke-dasharray:2 4; }
+    .lane    { fill:#5b6675; font-size:9.5px; font-weight:700; letter-spacing:.08em; }
+    .legend  { fill:#8b95a5; font-size:11.5px; }
+    .note    { fill:#5b6675; font-size:10.5px; }
+  </style>
+
+  <defs>
+    <marker id="aGray"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8b95a5"/></marker>
+    <marker id="aBlue"   viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#5aa7ff"/></marker>
+    <marker id="aAmber"  viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#f5b83d"/></marker>
+    <marker id="aHw"     viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#4a5666"/></marker>
+    <marker id="aViolet" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#b48cff"/></marker>
+  </defs>
+
+  <rect class="bg" width="1240" height="830"/>
+
+  <text class="title" x="620" y="52" text-anchor="middle">WattsUp — System Architecture</text>
+  <text class="subtitle" x="620" y="76" text-anchor="middle">One backend, one state store — the web dashboard and the Discord bot can never disagree.</text>
+
+  <!-- ══ future hardware (left) ══ -->
+  <rect class="hw" x="60" y="300" width="230" height="132" rx="12"/>
+  <text class="boxhead" x="175" y="330" text-anchor="middle">ESP32 room nodes ×3</text>
+  <text class="boxsub" x="175" y="352" text-anchor="middle">real sensors — docs/hardware.md</text>
+  <text class="boxsub" x="175" y="369" text-anchor="middle">PC817 opto ×6 + clamp CT / room</text>
+  <text class="boxsub mono" x="175" y="394" text-anchor="middle">drop-in for the simulator</text>
+  <text class="boxsub mono" x="175" y="410" text-anchor="middle">(POST /api/ingest)</text>
+  <path class="hwline" d="M290 366 H358" marker-end="url(#aHw)"/>
+
+  <!-- ══ backend container ══ -->
+  <rect class="container" x="360" y="130" width="440" height="560" rx="16"/>
+  <text class="contlabel" x="580" y="160" text-anchor="middle">BACKEND — ONE NODE.JS PROCESS</text>
+  <text class="boxsub mono" x="580" y="178" text-anchor="middle">zero dependencies · node backend/server.js</text>
+
+  <!-- simulator -->
+  <rect class="box" x="410" y="200" width="340" height="76" rx="12"/>
+  <text class="boxhead" x="580" y="228" text-anchor="middle">Device Simulator</text>
+  <text class="boxsub" x="580" y="248" text-anchor="middle">seeded RNG · time-of-day duty cycles · demo scenarios</text>
+  <path class="flow" d="M580 276 V304" marker-end="url(#aGray)"/>
+  <text class="note" x="592" y="295">mutates state every tick / scenario / click</text>
+
+  <!-- state store -->
+  <rect class="state" x="410" y="306" width="340" height="92" rx="12"/>
+  <text class="statehead" x="580" y="334" text-anchor="middle">STATE STORE — single source of truth</text>
+  <text class="boxsub" x="580" y="356" text-anchor="middle">18 devices · 3 rooms · simulated clock</text>
+  <text class="boxsub" x="580" y="373" text-anchor="middle">per-device energy (kWh) + cost (৳) today</text>
+  <path class="flow" d="M580 398 V424" marker-end="url(#aGray)"/>
+  <text class="note" x="592" y="416">re-evaluated on every change</text>
+
+  <!-- alert engine -->
+  <rect class="box" x="410" y="426" width="340" height="70" rx="12"/>
+  <text class="boxhead" x="580" y="453" text-anchor="middle">Alert Engine</text>
+  <text class="boxsub" x="580" y="472" text-anchor="middle">after-hours (09–17) · all-on &gt; 2 h · resolve history</text>
+  <path class="flow" d="M490 496 V520" marker-end="url(#aGray)"/>
+  <path class="flow" d="M670 496 V520" marker-end="url(#aGray)"/>
+
+  <!-- interfaces: WS left, REST right -->
+  <rect class="box" x="410" y="522" width="160" height="86" rx="12"/>
+  <text class="boxhead" x="490" y="549" text-anchor="middle">WebSocket Hub</text>
+  <text class="boxsub mono" x="490" y="568" text-anchor="middle">/ws · RFC 6455</text>
+  <text class="boxsub" x="490" y="585" text-anchor="middle">pushes on change</text>
+
+  <rect class="box" x="590" y="522" width="160" height="86" rx="12"/>
+  <text class="boxhead" x="670" y="549" text-anchor="middle">REST API</text>
+  <text class="boxsub mono" x="670" y="568" text-anchor="middle">/state /room /usage</text>
+  <text class="boxsub mono" x="670" y="585" text-anchor="middle">/alerts /scenario /toggle</text>
+
+  <!-- ══ clients (right) ══ -->
+  <rect class="box" x="880" y="190" width="320" height="150" rx="14"/>
+  <text class="boxhead" x="1040" y="222" text-anchor="middle">WEB DASHBOARD <tspan class="boxsub">(any browser)</tspan></text>
+  <text class="boxsub" x="1040" y="248" text-anchor="middle">live office top-view · power meter · alert feed</text>
+  <text class="boxsub" x="1040" y="266" text-anchor="middle">click-to-toggle devices · demo scenario buttons</text>
+  <text class="boxsub mono" x="1040" y="292" text-anchor="middle">vanilla JS — no build step</text>
+
+  <rect class="box" x="880" y="430" width="320" height="140" rx="14"/>
+  <text class="boxhead" x="1040" y="462" text-anchor="middle">DISCORD BOT <tspan class="boxsub">(discord.js)</tspan></text>
+  <text class="boxsub mono" x="1040" y="488" text-anchor="middle">!status · !room · !usage · !alerts</text>
+  <text class="boxsub" x="1040" y="508" text-anchor="middle">proactive alert posts the moment rules fire</text>
+  <text class="boxsub" x="1040" y="526" text-anchor="middle">holds no state of its own</text>
+
+  <path class="flow" d="M1040 570 V608" marker-end="url(#aGray)"/>
+  <rect class="box" x="880" y="610" width="320" height="60" rx="14"/>
+  <text class="boxhead" x="1040" y="637" text-anchor="middle">Discord server</text>
+  <text class="boxsub" x="1040" y="656" text-anchor="middle">office staff get status &amp; warnings in chat</text>
+
+  <!-- optional LLM -->
+  <rect class="llm" x="880" y="712" width="320" height="56" rx="12"/>
+  <text class="boxhead llmtext" x="1040" y="735" text-anchor="middle">Anthropic API — optional</text>
+  <text class="boxsub" x="1040" y="753" text-anchor="middle">polishes bot replies · strict template fallback</text>
+  <path class="llmline" d="M1200 512 H1220 V740 H1204" marker-end="url(#aViolet)"/>
+
+  <!-- ══ gutter lanes ══ -->
+  <!-- REST: dashboard → API -->
+  <path class="rest" d="M880 240 H812 V544 H754" marker-end="url(#aBlue)"/>
+  <text class="lane" transform="rotate(-90 803 400)" x="803" y="400" text-anchor="middle">REST · GET state · POST scenario/toggle</text>
+  <!-- REST: bot → API -->
+  <path class="rest" d="M880 474 H826 V572 H754" marker-end="url(#aBlue)"/>
+  <text class="lane" transform="rotate(-90 836 520)" x="836" y="520" text-anchor="middle">REST · same API</text>
+  <!-- WS: hub → dashboard -->
+  <path class="wspush" d="M490 608 V648 H846 V266 H876" marker-end="url(#aAmber)"/>
+  <text class="lane" transform="rotate(-90 856 400)" x="856" y="400" text-anchor="middle">WS · live push</text>
+  <!-- WS: hub → bot -->
+  <path class="wspush" d="M522 608 V666 H862 V498 H876" marker-end="url(#aAmber)"/>
+  <text class="lane" transform="rotate(-90 872 590)" x="872" y="590" text-anchor="middle">WS · alerts</text>
+
+  <!-- ══ legend ══ -->
+  <g transform="translate(64 786)">
+    <line class="rest" x1="0" y1="0" x2="42" y2="0"/><text class="legend" x="50" y="4">REST request / response</text>
+    <line class="wspush" x1="240" y1="0" x2="282" y2="0"/><text class="legend" x="290" y="4">WebSocket live push</text>
+    <rect class="hw" x="480" y="-9" width="34" height="18" rx="4"/><text class="legend" x="522" y="4">future hardware (documented)</text>
+    <rect class="llm" x="748" y="-9" width="34" height="18" rx="4"/><text class="legend" x="790" y="4">optional LLM</text>
+  </g>
+  <text class="note" x="1200" y="810" text-anchor="end">hand-authored SVG · editable in Inkscape / any text editor · not Mermaid</text>
+</svg>
