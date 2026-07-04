@@ -91,7 +91,9 @@ built-in templates are used — no key required).
 - **System diagram** — [`docs/system-diagram.svg`](docs/system-diagram.svg) (not Mermaid).
 - **Circuit schematic** — [`docs/circuit-schematic.md`](docs/circuit-schematic.md)
   + [`.svg`](docs/circuit-schematic.svg): representative one-room ESP32 sensing
-  circuit with pin map, connection list, and electrical reasoning.
+  circuit with pin map, connection list, and electrical reasoning. **Live Wokwi
+  simulation:** <https://wokwi.com/projects/468585522535987201>
+  (firmware: [`docs/esp32-sense-firmware.ino`](docs/esp32-sense-firmware.ino)).
 
 ## Note on the brief's device count
 

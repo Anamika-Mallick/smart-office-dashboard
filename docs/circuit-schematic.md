@@ -1,11 +1,16 @@
 # Hardware / Electrical Schematic — one representative room
 
 **Concept / simulation only. No physical hardware is built or required.** This
-document gives the pin mapping, connection list, and electrical reasoning so the
-circuit can be recreated by hand in Wokwi or Tinkercad. (Per the brief, no
-project export files or simulator JSONs are provided — build it from the tables
-below.) See [`circuit-schematic.svg`](circuit-schematic.svg) for the drawn
-diagram.
+document gives the pin mapping, connection list, and electrical reasoning for the
+representative one-room sensing circuit. See
+[`circuit-schematic.svg`](circuit-schematic.svg) for the drawn diagram.
+
+**▶ Live Wokwi simulation:** <https://wokwi.com/projects/468585522535987201>
+The firmware is in [`esp32-sense-firmware.ino`](esp32-sense-firmware.ino). In the
+simulation, 5 slide switches stand in for the opto-isolated ON/OFF sense lines, a
+potentiometer stands in for the current transformer, and a 16×2 I2C LCD shows the
+room's live wattage. Flip a switch and the wattage updates on the LCD and in the
+Serial output.
 
 ## Goal
 
