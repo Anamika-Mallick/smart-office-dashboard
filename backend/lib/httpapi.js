@@ -140,7 +140,10 @@ function api(req, res, url, parts, ctx) {
     const { runScenario } = require('./simulator');
     const result = runScenario(decodeURIComponent(parts[1]), state, rng);
     if (!result) return json(res, 404, { error: 'unknown scenario', valid: ['night', 'overuse', 'reset'] });
-    if (result.scenario === 'reset') alertEngine.clearAll(state.simNow());
+    // every scenario stages a fresh story — wipe alert continuity so
+    // first-detected timestamps belong to THIS scenario, not to whatever
+    // was active before a 14-hour clock jump
+    alertEngine.reset();
     afterMutation(`scenario:${result.scenario}`);
     console.log(`[scenario] ${result.scenario} → ${result.message}`);
     return json(res, 200, result);

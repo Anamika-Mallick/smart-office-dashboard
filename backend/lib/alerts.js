@@ -108,6 +108,14 @@ function createAlertEngine() {
     resolved.splice(20);
   }
 
+  /** Silent wipe (active + history) — used when a demo scenario stages a
+   *  fresh story, so stale first-detected times don't bleed across a
+   *  14-hour clock jump. */
+  function reset() {
+    active.clear();
+    resolved.length = 0;
+  }
+
   function summary() {
     return {
       active: [...active.values()].sort((a, b) => a.firstDetectedMs - b.firstDetectedMs),
@@ -115,7 +123,7 @@ function createAlertEngine() {
     };
   }
 
-  return { evaluate, summary, clearAll };
+  return { evaluate, summary, clearAll, reset };
 }
 
 module.exports = { createAlertEngine };
