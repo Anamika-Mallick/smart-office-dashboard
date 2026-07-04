@@ -51,7 +51,7 @@ function liveMessage() {
 
 hub.onConnect = (client) => {
   // new dashboard/bot connection: full picture immediately
-  hub.sendJson(client, { type: 'hello', ...liveMessage(), history: state.history });
+  hub.sendJson(client, { ...liveMessage(), type: 'hello', history: state.history });
 };
 
 /** Re-evaluate alerts + broadcast. Called by the tick loop AND by any

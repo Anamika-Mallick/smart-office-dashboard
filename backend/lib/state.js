@@ -206,7 +206,8 @@ function createState() {
         watts: Math.round(t.watts),
         devicesOn: t.on,
         deviceCount: t.count,
-        allOnSince: r.allOnSince ? isoLocal(r.allOnSince) : null,
+        allOnSince: r.allOnSince || null, // ms — machine-friendly
+        allOnSinceIso: r.allOnSince ? isoLocal(r.allOnSince) : null,
         energyKwhToday: round2(energyWh / 1000),
         devices: devices.map(serializeDevice),
       };
